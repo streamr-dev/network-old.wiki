@@ -1,7 +1,6 @@
 ## Storage node and resends
 
-This document outlines the terminology and operation of storage nodes in
-Streamr network as discussed in the meeting on the 1st of April 2019.
+This document outlines the terminology and operation of storage nodes.
 
 
 ### Briefly
