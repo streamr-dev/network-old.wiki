@@ -7,17 +7,16 @@ A _storage node_ behaves similar to a regular node with the following
 exceptions.
 - It stores messages received into a persistent data store (e.g. Cassandra).
 - Clients and nodes can request stored messages from it using short-lived
-websocket connections.
+WebSocket connections.
 - It has a distinct peer-type that lets other peers know that is a storage
 node.
 
-A _resend request_ is sent by a client or node to another node to request
-previously propagated messages of a stream. Often the request can be
-fulfilled by a non-storage node with the help of a short-term message cache.
-When this is not possible, the request is delegated to a storage node.
+Clients and nodes use [resend requests](Resend-requests) to request messages from a storage node, usually as the last resort if their internal caches cannot fulfill the requests.
 
 
-### In detail
+### Operation in detail
+
+The life of a storage node consists of connecting and registering to a tracker, receiving stream assignments, persisting incoming messages, and responding to request messages. 
 
 #### Step 1: Tracker registration
 Upon connecting to tracker, a storage node will indicate its peer-type to
