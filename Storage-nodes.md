@@ -19,24 +19,18 @@ Clients and nodes use [resend requests](Resend-requests) to request messages fro
 The life of a storage node consists of connecting and registering to a tracker, receiving stream assignments, persisting incoming messages, and responding to request messages. 
 
 #### Step 1: Tracker registration
-Upon connecting to tracker, a storage node will indicate its peer-type to
-tracker using websocket headers. Thus tracker will know that it is dealing
-with a storage node.
+Upon connecting to a tracker, a storage node will indicate its peer-type to the tracker using WebSocket headers. Thus tracker will know that it is dealing with a storage node.
 
 #### Step 2: Stream assignment
-Storage nodes will be assigned to sets of streams and accompanying
-neighbor nodes by tracker.
+Storage nodes will automatically be assigned to sets of streams and accompanying neighbor nodes by instructions sent by the tracker.
 
-Storage nodes and tracker will regularly share state/instructions similar to
-non-storage nodes. The exception here for storage nodes is that tracker will
-assign them to streams they haven't subscribed to themselves. This is in place
-to ensure that messages of all streams get stored as new streams emerge and
-old ones becomes stale.
+Storage nodes and trackers will regularly share state/instructions similar to non-storage nodes. The exception here for storage nodes is that trackers will assign them to streams they haven't subscribed to themselves. This is in place to ensure that messages of all streams get stored as new streams emerge and old ones becomes stale.
 
 
 #### Step 3: Storing data
-Every message received by a storage node will be written into a persistent
-data store. Cassandra will be used for this purpose for now.
+Every message received by a storage node will be written into a persistent data store. Cassandra will be used for this purpose for now.
+
+Each stream has a pre-defined policy of how long its messages should be persisted. It is expected that the storage nodes would follow these policies.
 
 #### Step 4: Fetching data
 A client will send a resend request to a node it is connected to. The resend
