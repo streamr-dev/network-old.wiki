@@ -1,5 +1,3 @@
-## Storage node and resends
-
 This document outlines the terminology and operation of storage nodes.
 
 
