@@ -2,6 +2,19 @@ Welcome to the network wiki!
 
 ## General
 - [Software Architecture](Software-Architecture)
+- Stream-based overlay network and underlying physical network
+- Glossary
+
+## Interactions
+- Connecting to tracker
+- Node discovery
+- Node assignment
+- Node-to-Tracker and Tracker-to-Node interactions
+- Node-to-Node interactions
+
+## Message propagation
+- Message propagation
+- Duplicate detection
 
 ## Data persistence
 - [Resend requests](Resend-requests)
