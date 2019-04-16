@@ -33,22 +33,7 @@ Every message received by a storage node will be written into a persistent data 
 Each stream has a pre-defined policy of how long its messages should be persisted. It is expected that the storage nodes would follow these policies.
 
 #### Step 4: Fetching data
-A client will send a resend request to a node it is connected to. The resend
-request is a request for previously propagated messages of a stream bounded
-either by a timestamp range or by the form "last _N_ messages" where _N_ is
-a positive integer.
+A node will usually forward a resend request originating from a client to a storage node if it is unable to fulfill it itself using its own local cache (L1) and those of its neighbors (L2). A storage node need not be concerned with this forwarding behavior or about where the request originated from, all it sees is a resend request originating from a fellow node.
 
-The node will attempt to fulfill this request using its local short-term
-message cache. If it is unable to do so, e.g. cache doesn't cover request or
-hasn't accumulated enough messages, it will ask one or more neighboring nodes
-to do the same. If they are unable to as well, it will locate and ask a
-storage node.
+Upon receiving a resend request, a storage node will query its persistent data store for the data and then [respond accordingly](Resend-requests#fulfilling-a-resend-request) to the requesting node. After this is done, the WebSocket connection between the requesting node and the storage node should be closed to make room for future requests. The exception here is if they're already subscribed to each other via tracker instructions. In that case the socket should not be closed but kept for normal message propagation purposes. 
 
-To locate the storage node, the node will ask the tracker, which will in turn
-respond with the websocket address of an appropriate storage node. The node
-will then proceed to open a websocket connection to that storage node and
-forward the resend request to it. The response messages will be streamed from
-the storage node to the (non-storage) node and from there back to the client,
-thereby having the (non-storage) node act as a sort of a proxy in-between. As
-soon as the response is done, i.e. all messages have been streamed, the socket
-can be closed (presumably by the storage node).
