@@ -14,7 +14,12 @@ If a node is unable to fulfill a resend request or if no messages are found, it 
 
 ## L1 fulfillment
 
+![Diagram of L1 resend](diagrams/l1-resend.svg)
+
 ## L2 fulfillment
+
+![Diagram of L2 resend](diagrams/l2-resend.svg)
 
 ## L3 fulfillment
 
+![Diagram of L3 resend](diagrams/l3-resend.svg)
