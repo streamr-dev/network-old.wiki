@@ -25,3 +25,4 @@ Welcome to the network wiki!
 - Eclipse attack
 - Flooding
 - Censoring
+- Message tampering
