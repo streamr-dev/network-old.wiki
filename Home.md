@@ -23,6 +23,10 @@ Welcome to the network wiki!
 ## Security: attack vectors
 - Sybil attack
 - Eclipse attack
-- Flooding
+- Poisoning
+- Flooding (DDoS via broadcast mechanisms)
 - Censoring
 - Message tampering
+- Data privacy
+- Fairness (leeching)
+- Peer anonymity
