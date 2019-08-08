@@ -1,6 +1,6 @@
 ## Layered
 
-The software consist of three layers, which are listed below from the lowest to the highest level.
+The software consist of three layers, which are listed below from the lowest to the highest.
 
 - _Connection layer_ deals with network-level concerns such as forming connections and sending text/binary messages
 over sockets or as datagrams. It wraps around a network library (currently [ws](https://www.npmjs.com/package/ws)) and
