@@ -14,7 +14,7 @@ Welcome to the network wiki!
 
 ## Message propagation
 - Message propagation
-- Duplicate detection
+- [Duplicate detection](Duplicate-detection)
 
 ## Data persistence
 - [Resend requests](Resend-requests)
