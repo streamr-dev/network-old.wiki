@@ -30,3 +30,6 @@ Welcome to the network wiki!
 - Data privacy
 - Fairness (leeching)
 - Peer anonymity
+- Forward secrecy
+- Traffic & route anonymization (e.g. Tor)
+- Man in the middle -attack
