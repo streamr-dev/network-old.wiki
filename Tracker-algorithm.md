@@ -20,8 +20,8 @@ from all neighbor lists. If a node is merely informing the tracker about a
 change in its neighbors, we update its neighbor lists and the neighbor lists
 of its neighbors (to the extent that it involves the node). 
 
-After these updates have been applied. The topology graph is maintained /
-updated using following algorithm.
+After these updates have been applied. The topology graph is updated using
+the following algorithm.
 
 ```
 1 function updateGraph(n)
