@@ -50,7 +50,7 @@ have more than `k` neighbors. If such is the case, we remove any excess
 neighbors by random.
 
 Lines 6 to 9 connect node `n` to any other nodes `n'` that have open slots and
-that neighbor `n` is not already connected to. If node `n` already has `k`
+that are not yet neighbors of node `n`. If node `n` already has `k`
 neighbors this step is skipped. After connecting two nodes they both become
 neighbors of each other in their respective neighbor lists, i.e., `n' ∈ L(n)`
 and `n ∈ L(n')`.
