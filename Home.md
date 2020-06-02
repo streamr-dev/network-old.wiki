@@ -12,6 +12,9 @@ Welcome to the network wiki!
 - Node-to-Tracker and Tracker-to-Node interactions
 - Node-to-Node interactions
 
+## Tracker
+- [Tracker algorithm](Tracker-algorithm)
+
 ## Message propagation
 - Message propagation
 - [Duplicate detection](Duplicate-detection)
