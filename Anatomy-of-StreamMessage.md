@@ -32,3 +32,4 @@ Timestamp provides the point in time when the corresponding payload was publishe
 Timestamps provide ordering for messages. This ordering will, however, be inexact even in the case of a single stream. This is because (a) differences in internal clocks in the presence of multiple publishers and (b) the ability for multiple messages to be published at the same exact timestamp.
 
 ### sequenceNumber
+Sequence number is an integer that acts as a tiebreaker in the case in which a publisher publishes multiple messages at the same exact timestamp. The sequence number is publisher and message chain specific: you can only meaningfully break ties between messages published by the same publisher and belonging to the same message chain.
