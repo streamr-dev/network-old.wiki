@@ -33,3 +33,11 @@ Timestamps provide ordering for messages. This ordering will, however, be inexac
 
 ### sequenceNumber
 Sequence number is an integer that acts as a tiebreaker in the case in which a publisher publishes multiple messages at the same exact timestamp. The sequence number is publisher and message chain specific: you can only meaningfully break ties between messages published by the same publisher and belonging to the same message chain.
+
+### publisherId
+Given that multiple publishers can publish messages to the same stream, the field `publisherId` acts as an identifier for the publisher of a message. This will usually be the Ethereum address of the publisher. When a message is accompanied by a signature, it will be assumed that the message was signed using `publisherId`.
+
+### msgChainId
+The last field identifies a message chain within a (streamId, streamPartition, publisherId) triplet and should thus be uniquely chosen within the context of said triplet. In practice, it is often randomly generated when a publisher starts and is thereafter set on all messages published. Only when the publisher is restarted does the field get re-generated. It is therefore analogous to something like a cookie or a session id.
+
+The message chain ID, `msgChainId`, allows us to identify a subset of messages of a stream that were published by the same publisher during the same session. Those messages are said to belong to the same _message chain_. Messages within a message chain can be _exactly ordered_ which means that we can order them exactly as they were published.
