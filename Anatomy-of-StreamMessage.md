@@ -14,9 +14,9 @@ A `StreamMessage` consists of eight fields, seven of which are pertinent to this
 This is rather self-explanatory. It is the original content published by the user. It may be encrypted or unencrypted.
 
 ### Message ID
-Message ID is the most complicated of the fields but also perhaps one of the most important ones. A Message ID is a record and thus consists of fields itself. These fields are: `streamId`, `streamPartition`, `timestamp`, `sequenceNumber`, `publisherId`, and `msgChainId`. These fields together provide a _unique identifier_ for a message in the Streamr network. That is to say, at any given point in time, there cannot exist two separate messages in the Streamr network with the same exact Message ID.
+Message ID is the most complicated of the fields but also perhaps one of the most important ones. A Message ID is a tuple and thus consists of fields itself. These fields are: `streamId`, `streamPartition`, `timestamp`, `sequenceNumber`, `publisherId`, and `msgChainId`. These fields together provide a _unique identifier_ for a message in the Streamr network. That is to say, at any given point in time, there cannot exist two different messages in the Streamr network with the same exact Message ID.
 
-Certain fields of the Message ID also facilitate the _ordering of messages_ to varying degrees of exactness. This is explained in further detail in the following sub-sections whenever relevant. 
+Certain fields of the Message ID facilitate the _ordering of messages_ to varying degrees of exactness. This is explained in further detail in the following sub-sections whenever relevant. 
 
 ### streamId
 To avoid having every node receive every message in the Streamr network, messages are grouped into interest groups called _streams_. This is analogous to the concept of topics in publish-subscribe services. A message will indicate the stream it belongs to by including the streams unique identifier, the `streamId`, in its Message ID.
