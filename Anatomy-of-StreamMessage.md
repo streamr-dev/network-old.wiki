@@ -1,9 +1,9 @@
 # Anatomy of `StreamMessage`
 Arguably the most important message type in the Streamr network is the `StreamMessage` type that carries the actual payloads published by users. All other control messages exist to facilitate the proper dissemination of `StreamMessage` to interested parties in a timely and accurate manner.
 
-The technical description of what a `StreamMessage` looks like and how it is structured can be found in the [Protocol specification document](https://github.com/streamr-dev/streamr-specs/blob/master/PROTOCOL.md#streammessage) under the streamr-specs repository. That document contains necessary details, down to individual fields and their types and their valid values, to implement software which can communicate with the Streamr network natively.
+The technical description of what a `StreamMessage` looks like and how it is structured can be found in the [Protocol specification document](https://github.com/streamr-dev/streamr-specs/blob/master/PROTOCOL.md#streammessage) under the streamr-specs repository. That document contains necessary details, down to individual fields, their types and their valid values, to implement software which can communicate with the Streamr network natively.
 
-However, for the purposes of this document, we need not to go to the level of minute details. Instead, this document aims to describe the fields of `StreamMessage` and motivate the need for them at a higher, more conceptual level.
+However, for the purposes of this document, we need not visit minute details. Instead, this document describes `StreamMessage` and its fields at a higher, more conceptual level, providing context and motivation for the choices made.
 
 ## Structure
 
@@ -38,6 +38,9 @@ Sequence number is an integer that acts as a tiebreaker in the case in which a p
 Given that multiple publishers can publish messages to the same stream, the field `publisherId` acts as an identifier for the publisher of a message. This will usually be the Ethereum address of the publisher. When a message is accompanied by a signature, it will be assumed that the message was signed using `publisherId`.
 
 ### msgChainId
-The last field identifies a message chain within a (streamId, streamPartition, publisherId) triplet and should thus be uniquely chosen within the context of said triplet. In practice, it is often randomly generated when a publisher starts and is thereafter set on all messages published. Only when the publisher is restarted does the field get re-generated. It is therefore analogous to something like a cookie or a session id.
+The last field identifies a message chain within a (streamId, streamPartition, publisherId) triplet and should be uniquely chosen within the context of said triplet. In practice, it is often randomly generated when a publisher starts, and is thereafter set on all messages published. Only when the publisher is restarted does the field get re-generated. It is therefore analogous to something like a cookie or a session id.
 
 The message chain ID, `msgChainId`, allows us to identify a subset of messages of a stream that were published by the same publisher during the same session. Those messages are said to belong to the same _message chain_. Messages within a message chain can be _exactly ordered_ which means that we can order them exactly as they were published.
+
+## Previous Message Reference
+
