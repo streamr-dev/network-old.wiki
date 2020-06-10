@@ -42,5 +42,13 @@ The last field identifies a message chain within a (streamId, streamPartition, p
 
 The message chain ID, `msgChainId`, allows us to identify a subset of messages of a stream that were published by the same publisher during the same session. Those messages are said to belong to the same _message chain_. Messages within a message chain can be _exactly ordered_ which means that we can order them exactly as they were published.
 
-## Previous Message Reference
+## Previous MessageReference
+
+In the previous section we described message chains. They are subsets of stream messages that can be ordered exactly as they were published. The requirement being that the messages in question have the same publisher and message chain ID.
+
+The `previousMessageReference` field is a tuple consisting of a timestamp and a sequence number. Given that a message is part of a message chain, this field makes reference to the previous message in that chain. It is enough to provide the timestamp and sequence number to fully construct the Message ID of the previous message, as the rest of the fields take on the same values as the referencing message's Message ID.
+
+The messages in a message chain form a structure akin to the linked list. Each message contains a pointer to the previous message. Starting from the last observed message, one can unravel the chain of messages in backwards manner.  
+
+This linked list structure enables _gap detection_. This is the ability of a subscriber to detect if they are missing some of the messages in the message chain (e.g. due to network problems) and react accordingly. Conversely, this also enables a subscriber to verify that they have received all the messages of a chain. There is one additional requirement for these features, however, and that is that the subscriber be actively receiving at least some portion of the newest messages, and in the case of an inactive stream, the last message. 
 
