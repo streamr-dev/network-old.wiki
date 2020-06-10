@@ -1,7 +1,7 @@
 # Anatomy of `StreamMessage`
 Arguably the most important message type in the Streamr network is the `StreamMessage` type that carries the actual payloads published by users. All other control messages exist to facilitate the proper dissemination of `StreamMessage` to interested parties in a timely and accurate manner.
 
-The technical description of what a `StreamMessage` looks like and how it is structured can be found in the [Protocol specification document](https://github.com/streamr-dev/streamr-specs/blob/master/PROTOCOL.md#streammessage) under the streamr-specs repository. That document contains necessary details, down to individual fields and their types and their valid values, to implement software which can communicate with the Streamr network nodes natively.
+The technical description of what a `StreamMessage` looks like and how it is structured can be found in the [Protocol specification document](https://github.com/streamr-dev/streamr-specs/blob/master/PROTOCOL.md#streammessage) under the streamr-specs repository. That document contains necessary details, down to individual fields and their types and their valid values, to implement software which can communicate with the Streamr network natively.
 
 However, for the purposes of this document, we need not to go to the level of minute details. Instead, this document aims to describe the fields of `StreamMessage` and motivate the need for them at a higher, more conceptual level.
 
