@@ -70,3 +70,13 @@ It should be noted that this field can be left empty. The very first message of 
 To provide data provenance and tamper-resistance, a publisher can elect to sign their messages. The signature will be set in the `signature` field and the method used for signing will be described in the `signatureType` field. The signer's identity is found in the field `publisherId` under Message ID.
 
 The publisher will not sign only the payload but also the other fields. The Message ID and Previous message reference fields are especially important to be included. This is to ensure that the order of messages cannot be tampered with later on.
+
+## Properties
+As explained in detail in the previous section "Structure", the fields of `StreamMessage` lend it some interesting
+properties.
+
+Firstly, messages can be uniquely identified by their Message ID. Secondly, messages can be ordered. Thirdly, when messages are part of a message chain, they can be ordered exactly as intended within the chain, and missing messages can be spotted using gap detection.
+
+In the Streamr network, it is advantageous to do something called _duplicate detection_, which is the detection of messages that have already been processed. This is nicely facilitated by the Message ID, and can be implemented even more resource efficiently using the ordering and message chain properties of `StreamMessage`.
+
+Streamr network is a public peer-to-peer system. Messages may traverse untrusted parties during their journey to the intended subscriber(s). It is important messages be tamper-proof, and in the case of private streams, their contents remain confidential. Fields for signing and encryption are present in `StreamMessage` to enable these guarantees.
