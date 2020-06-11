@@ -16,6 +16,7 @@ Welcome to the network wiki!
 - [Tracker algorithm](Tracker-algorithm)
 
 ## Message propagation
+- [Anatomy of StreamMessage](https://github.com/streamr-dev/network/wiki/Anatomy-of-StreamMessage)
 - Message propagation
 - [Duplicate detection](Duplicate-detection)
 
