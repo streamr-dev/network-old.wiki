@@ -31,7 +31,7 @@ Message ID is the most complicated of the fields but also perhaps one of the mor
 Certain fields of the Message ID facilitate the _ordering of messages_ to varying degrees of exactness. This is explained in further detail in the following sub-sections whenever relevant. 
 
 #### Stream ID
-To avoid having every node receive every message in the Streamr network, messages are grouped into interest groups called _streams_. This is analogous to the concept of topics in publish-subscribe services. A message will indicate the stream it belongs to by including the streams unique identifier, the `streamId`, in its Message ID.
+To avoid having every node receive every message in the Streamr network, messages are grouped into interest groups called _streams_. This is analogous to the concept of topics in publish-subscribe services. A message will indicate the stream it belongs to by including the stream's unique identifier, the `streamId`, in its Message ID.
 
 #### Stream partition
 In certain high-volume use cases, the rate of messages published into a single stream may become cost prohibitive for a single computer to handle. This is where partitioning comes into play. By default, a stream will consist of one partition. But in a high-volume use case, we can have multiple partitions that are numbered starting from zero. A message will indicate the partition number it belongs to with field `streamPartition`. In the single partition scenario, this will always be zero.
@@ -44,7 +44,7 @@ Timestamp provides the point in time the payload was published to the Streamr ne
 Timestamps provide a means for ordering messages. The resulting orderings will, however, be inexact w.r.t. the original publishing order even in the case of a single stream. This is because of (a) differences in internal clocks in the presence of multiple publishers, (b) messages arriving at nodes in different orders (especially in the presence of multiple publishers), and (c) the ability for multiple messages to be published at the same exact timestamp.
 
 #### Sequence number
-Sequence number is an integer that acts as a tiebreaker when a publisher publishes multiple messages at the same exact timestamp. The sequence number is publisher and message chain specific: you can only meaningfully break ties between messages published by the same publisher and belonging to the same message chain.
+Sequence number is an integer that acts as a tiebreaker when a publisher publishes multiple messages at the same exact timestamp. The sequence number is publisher and message chain (described soon) specific: you can only meaningfully break ties between messages published by the same publisher and belonging to the same message chain.
 
 #### Publisher ID
 Given that multiple publishers can publish messages to the same stream, the field `publisherId` acts as an identifier for the publisher of a message. This will usually be the Ethereum address of the publisher. When a message is accompanied by a signature, it will be assumed that the message was signed by `publisherId`.
