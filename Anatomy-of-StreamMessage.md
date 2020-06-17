@@ -21,7 +21,7 @@ In what follows, we discuss these fields and motivate the need for each.
 ### Content, Content type, Encryption type
 Field `content` contains the original content published by the user.
 
-Field `contentType` describes the type of the content. It is chosen from a pre-defined list of options, of which the most popular one is JSON.
+Field `contentType` describes the type of the content. The most popular option is JSON.
 
 Content may be unencrypted or encrypted. When it is encrypted, the `encryptionType` field will indicate which (pre-defined) encryption method the publisher used.
 
@@ -39,7 +39,7 @@ In certain high-volume use cases, the rate of messages published into a single s
 It can be useful to think of partitions as sub-streams of sorts. Any message will get published to only one of the partitions, and a subscriber needs to explicitly subscribe to each of the partitions separately.
 
 #### Timestamp
-Timestamp provides the point in time the payload was published to the Streamr network. Of the majority of time, it will be given as milliseconds since Unix Epoch. However, it is possible to use integers from any monotonically increasing integer sequence with the understanding that a message with a larger timestamp will be interpreted to have happened after any message with a lower timestamp.
+Timestamp provides the point in time the payload was published to the Streamr network. It is given as milliseconds since Unix Epoch and is thus a growing integer.
 
 Timestamps provide a means for ordering messages. The resulting orderings will, however, be inexact w.r.t. the original publishing order even in the case of a single stream. This is because of (a) differences in internal clocks in the presence of multiple publishers, (b) messages arriving at nodes in different orders (especially in the presence of multiple publishers), and (c) the ability for multiple messages to be published at the same exact timestamp.
 
