@@ -1,13 +1,14 @@
 # Anatomy of `StreamMessage`
-Arguably the most important message type in the Streamr network is the `StreamMessage` type that carries the actual payloads published by users. All other control messages exist to facilitate the proper dissemination of `StreamMessage` to interested parties in a timely and accurate manner.
+Arguably the most important message type in the Streamr network is the `StreamMessage` type that carries the actual payloads published by users. All other control messages serve to facilitate the proper dissemination of `StreamMessage` to interested parties in a timely and accurate manner.
 
 The technical description of what a `StreamMessage` looks like and how it is structured can be found in the [Protocol specification document](https://github.com/streamr-dev/streamr-specs/blob/master/PROTOCOL.md#streammessage) under the streamr-specs repository. That document contains the necessary details, down to individual fields, their types and their valid values, to implement software which can communicate with the Streamr network natively.
 
-However, for the purposes of this document, we need not visit minute details. Instead, this document describes `StreamMessage` and its fields at a higher, more conceptual level, providing context and motivation for the choices made.
+However, for the purposes of this document, we need not visit minute details. Instead, this document describes `StreamMessage` and its fields at a conceptual level, providing context and motivation for the choices made.
 
 ## Structure
 
-A `StreamMessage` consists of eight fields, seven of which are pertinent to this discussion. They are: 
+A `StreamMessage` consists of eight fields. They are:
+- `version` - a version identifier for the `StreamMessage` format
 - `messageId` - a unique identifier for the message
 - `previousMessageReference` - a reference to the previous message
 - `content` - the original payload published by the user
@@ -26,7 +27,7 @@ Field `contentType` describes the type of the content. The most popular option i
 Content may be unencrypted or encrypted. When it is encrypted, the `encryptionType` field will indicate which (pre-defined) encryption method the publisher used.
 
 ### Message ID
-Message ID is the most complicated of the fields but also perhaps one of the more important ones. A Message ID is a tuple and thus consists of fields itself. These fields are: `streamId`, `streamPartition`, `timestamp`, `sequenceNumber`, `publisherId`, and `messageChainId`. These fields together provide a _unique identifier_ for a message in the Streamr network. That is to say, at any given point in time, two different messages cannot co-exist in the Streamr network with the same exact Message ID.
+Message ID is the most complicated of the fields but also perhaps one of the more important ones. A Message ID is a tuple and thus consists of fields itself. These fields are: `streamId`, `streamPartition`, `timestamp`, `sequenceNumber`, `publisherId`, and `messageChainId`. These fields together provide a _unique identifier_ for a message in the Streamr network. That is to say, at any given point in time, two different messages should not co-exist in the Streamr network with the same exact Message ID.
 
 Certain fields of the Message ID facilitate the _ordering of messages_ to varying degrees of exactness. This is explained in further detail in the following sub-sections whenever relevant. 
 
@@ -39,7 +40,7 @@ In certain high-volume use cases, the rate of messages published into a single s
 It can be useful to think of partitions as sub-streams of sorts. Any message will get published to only one of the partitions, and a subscriber needs to explicitly subscribe to each of the partitions separately.
 
 #### Timestamp
-Timestamp provides the point in time the payload was published to the Streamr network. It is given as milliseconds since Unix Epoch and is thus a growing integer.
+Timestamp provides the point in time the payload was published to the Streamr network. It is given as milliseconds since Unix Epoch and is thus picked from a growing integer sequence.
 
 Timestamps provide a means for ordering messages. The resulting orderings will, however, be inexact w.r.t. the original publishing order even in the case of a single stream. This is because of (a) differences in internal clocks in the presence of multiple publishers, (b) messages arriving at nodes in different orders (especially in the presence of multiple publishers), and (c) the ability for multiple messages to be published at the same exact timestamp.
 
@@ -70,6 +71,9 @@ It should be noted that this field can be left empty. The very first message of 
 To provide data provenance and tamper-resistance, a publisher can elect to sign their messages. The signature will be set in the `signature` field and the method used for signing will be described in the `signatureType` field. The signer's identity is found in the field `publisherId` under Message ID.
 
 The publisher will not sign only the payload but also the other fields. The Message ID and Previous message reference fields are especially important to be included. This is to ensure that the order of messages cannot be tampered with later on.
+
+### Version
+Every now and then changes are made to the `StreamMessage` format. Fields are added or removed, or the type of / valid values of existing fields changed. To keep track of the different versions and to facilitate interoperability between them, field `version` is used to specify the current `StreamMessage` format used. 
 
 ## Properties
 As explained in detail in the previous section "Structure", the fields of `StreamMessage` lend it some interesting
