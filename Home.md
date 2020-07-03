@@ -14,6 +14,7 @@ Welcome to the network wiki!
 
 ## Tracker
 - [Tracker algorithm](Tracker-algorithm)
+- Instruction numbering
 
 ## Message propagation
 - [Anatomy of StreamMessage](https://github.com/streamr-dev/network/wiki/Anatomy-of-StreamMessage)
